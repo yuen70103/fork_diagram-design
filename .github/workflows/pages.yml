@@ -24,6 +24,7 @@ jobs:
           persist-credentials: false
 
       - name: Configure Pages
+        if: github.repository == 'cathrynlavery/diagram-design' || vars.FORK_PAGES_ENABLED == 'true'
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
 
       - name: Upload gallery artifact
@@ -32,6 +33,7 @@ jobs:
           path: skills/diagram-design/assets
 
   deploy:
+    if: github.repository == 'cathrynlavery/diagram-design' || vars.FORK_PAGES_ENABLED == 'true'
     needs: build
     runs-on: ubuntu-latest
     permissions:
